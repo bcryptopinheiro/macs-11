@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3b0764"><title>Estuda Modelos de Crescimento | MACS 11</title>
+<style>
+:root{--n:#172554;--b:#2563eb;--ink:#172033;--muted:#667085;--bg:#f4f6fb;--line:#e5e9f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.hero{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:28px max(18px,calc((100vw - 1000px)/2))}.hero h1{margin:8px 0;font-size:clamp(30px,5vw,44px)}.wrap{max-width:1000px;margin:auto;padding:16px}.nav{position:sticky;top:0;background:#ffffffed;display:flex;gap:6px;overflow:auto;padding:10px;z-index:2;border-bottom:1px solid var(--line)}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--b);color:white;font-weight:650}.nav button{background:transparent;color:#475467;white-space:nowrap}.nav button.active{background:var(--n);color:white}.panel{display:none}.panel.active{display:block}.card,.chapter{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.muted{color:var(--muted)}.tag{font-size:12px;font-weight:750;color:#1d4ed8;background:#eaf0ff;padding:4px 8px;border-radius:99px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chapter h3{margin:0 0 6px}.secondary{background:#eef2ff;color:#1e40af}.option{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);margin:8px 0}.option.correct{background:#f0fdf4;border-color:#86efac}.option.wrong{background:#fef2f2;border-color:#fca5a5}.feedback{padding:12px;border-radius:10px;background:#f2f4f7;margin-top:10px}.good{background:#f0fdf4;color:#166534}.bad{background:#fef2f2;color:#991b1b}.flash{background:#eff6ff;border:1px solid #dbeafe;border-radius:15px;text-align:center;padding:28px;min-height:190px}.flash strong{font-size:24px;display:block;margin:14px 0}textarea{width:100%;min-height:130px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{background:#f8fafc}.hide{display:none!important}.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress span{display:block;background:var(--b);height:100%;width:0}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:10px}.card{padding:14px}table{font-size:14px}}
+.note{background:#f8fafc;border-left:4px solid var(--b);padding:2px 14px;border-radius:8px;margin:12px 0}blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid #cbd5e1;background:#f8fafc;border-radius:6px}.check{list-style:none;padding:0}.check li{margin:6px 0}#ordList li{margin:8px 0}#ordList button{padding:4px 10px}.review{margin-top:12px;padding-left:18px}
+select{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 6px 4px 0;max-width:100%}.drill{border-top:1px solid var(--line);padding:12px 0}.drill .res{margin-top:8px}
+details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::before{content:"+";font-weight:800;color:var(--b);width:22px;height:22px;border-radius:50%;background:#eaf0ff;text-align:center;line-height:22px;flex:none}details.sec[open]>summary::before{content:"−"}details.sec>summary h2{margin:6px 0;font-size:20px}.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.subnav button{background:#eef2ff;color:#1e40af}.subnav button.active{background:var(--n);color:#fff}.sub{display:none}.sub.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.done{display:block;margin-top:10px;font-weight:650;color:#166534}@media print{.nav,.hero,button,.toolbar{display:none!important}.panel{display:none!important}.panel.active{display:block!important}body{background:#fff}.card{border:0;padding:0}}
+.hero{background:linear-gradient(135deg,#3b0764,#7c3aed)}:root{--n:#3b0764;--b:#7c3aed}.tag{color:#6d28d9;background:#f3e8ff}.secondary,.subnav button{background:#f3e8ff;color:#5b21b6}.subnav button.active{background:var(--n);color:#fff}details.sec>summary::before{background:#f3e8ff}.flash{background:#faf5ff;border-color:#e9d5ff}.calc{display:none}.calc.active{display:block}ol.alpha{list-style:lower-alpha}input[type=number]{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:110px;margin:4px 8px 4px 0}
+</style></head><body>
+<header class="hero"><span>MACS · 11.º ANO</span><h1>Estuda Modelos de Crescimento</h1><p>Compreende, memoriza e treina os modelos <i>linear, exponencial, logístico e logarítmico</i>, com a calculadora gráfica.</p><p id="stats">0 cartões dominados · Progresso guardado neste dispositivo</p></header>
+<nav class="nav" aria-label="Percurso de estudo"><button type="button" class="active" data-tab="inicio">Começar</button><button type="button" data-tab="manual">1. Aprender</button><button type="button" data-tab="calc">2. Calculadora</button><button type="button" data-tab="cartoes">3. Memorizar</button><button type="button" data-tab="quiz">4. Testar</button><button type="button" data-tab="treino">5. Exercícios</button><button type="button" data-tab="resumo">Resumo</button><button type="button" data-tab="fontes">Fontes</button></nav>
+<main class="wrap">
+
+<section class="panel active" id="inicio"><div class="card"><span class="tag">COMEÇA POR AQUI</span><h2>Vamos preparar o teste, passo a passo.</h2>
+<p>A matriz do teste vai da página 102 à 135 do manual e tem quatro modelos: <b>linear, exponencial, logístico e logarítmico</b>. O teste dura 100 minutos e podes usar a calculadora gráfica.</p>
+<p class="muted">Na véspera, usa o separador <b>Resumo</b>, que tem tudo numa só página.</p>
+<ol><li><b>Aprender:</b> o que é cada modelo, como se reconhece e como se interpreta.</li><li><b>Calculadora:</b> passo a passo na Casio fx-9860GIII (a tua) e na TI-84 Plus CE. Regressões, valores, gráficos e interseções.</li><li><b>Memorizar:</b> flashcards com fórmulas e conceitos.</li><li><b>Testar:</b> escolha múltipla e verdadeiro ou falso.</li><li><b>Exercícios:</b> perguntas reais de exame com resolução, exercícios para praticar e um teste simulado.</li></ol>
+<div class="progress"><span id="progress"></span></div><p id="progressText" class="muted">Ainda não começaste os flashcards.</p><button type="button" onclick="go('manual')">Começar pelo passo 1 →</button></div>
+<div class="card"><h3>O que costuma sair nos exames de MACS</h3><ul><li>Usar a calculadora para obter um modelo de regressão (linear, exponencial, logarítmico ou logístico) a partir de uma tabela.</li><li>Calcular um valor com o modelo, por exemplo a população num certo ano.</li><li>Descobrir ao fim de quanto tempo se atinge um valor, com o gráfico da calculadora.</li><li>Comparar dois modelos e ver quando um ultrapassa o outro (interseção de gráficos).</li><li>Escolher o modelo mais adequado e justificar.</li><li>No modelo logístico, indicar o valor limite (capacidade máxima).</li></ul></div>
+</section>
+
+<section class="panel" id="manual"><div class="toolbar"><button type="button" class="secondary" id="openAll">Abrir todas as secções</button><button type="button" class="secondary" id="closeAll">Fechar todas</button></div>
+
+<details class="card sec" open><summary><h2>1. O que é um modelo de crescimento</h2></summary>
+<p class="note"><b>O essencial.</b> Um modelo é uma fórmula que descreve como uma quantidade (uma população, vendas, utilizadores) muda com o tempo. Serve para estimar valores e fazer previsões.</p>
+<p><b>Notação.</b> Usa-se normalmente <b>t</b> para o tempo (anos, meses, dias) e <b>P(t)</b> para a quantidade no instante t. Por exemplo, P(3) é a população ao fim de 3 anos.</p>
+<p><b>Atenção ao t = 0.</b> t = 0 é o início da contagem. Se o enunciado diz «t anos após 2010», então 2010 é t = 0, 2011 é t = 1 e 2018 é t = 8.</p>
+<p><b>Discreto e contínuo.</b> Um modelo é <b>discreto</b> quando só faz sentido para valores inteiros de t (t = 0, 1, 2, …), por exemplo contagens anuais. É <b>contínuo</b> quando t pode ser qualquer número, por exemplo 2,5 anos.</p>
+<p><b>Interpolar e extrapolar.</b> <b>Interpolar</b> é estimar um valor dentro do intervalo dos dados. <b>Extrapolar</b> é prever fora dele, no futuro. A extrapolação é menos fiável, porque nada garante que o fenómeno continue a comportar-se da mesma maneira.</p>
+<p><b>Os quatro modelos da matriz.</b> Linear, exponencial, logístico e logarítmico. A pergunta principal é sempre a mesma, <b>como cresce a quantidade</b>.</p>
+</details>
+
+<details class="card sec"><summary><h2>2. Modelo linear</h2></summary>
+<p class="note"><b>O essencial.</b> Cresce sempre <b>a mesma quantidade</b> por unidade de tempo. O gráfico é uma reta. <b>P(t) = a t + b</b></p>
+<table><tbody><tr><th>Parâmetro</th><th>Significado</th></tr><tr><td><b>b</b></td><td>Valor inicial, P(0).</td></tr><tr><td><b>a</b></td><td>Quanto aumenta (ou diminui) por cada unidade de tempo. Se a &gt; 0 cresce, se a &lt; 0 decresce.</td></tr></tbody></table>
+<p><b>Exemplo.</b> Uma vila tem 2000 habitantes e ganha 150 por ano. P(t) = 150t + 2000. Ao fim de 6 anos, P(6) = 150 × 6 + 2000 = 2900 habitantes.</p>
+<p><b>Como se reconhece numa tabela.</b> As <b>diferenças</b> entre valores seguidos são (quase) iguais. 2000, 2150, 2300, 2450 aumentam sempre 150.</p>
+<p><b>Progressão aritmética.</b> O modelo linear discreto é uma progressão aritmética de razão r = a. Cada termo é o anterior mais r, u<sub>n+1</sub> = u<sub>n</sub> + r.</p>
+<p class="muted">Na calculadora, a regressão é a <b>linear</b> (LinReg(ax+b) na TI, X na Casio).</p>
+</details>
+
+<details class="card sec"><summary><h2>3. Modelo exponencial</h2></summary>
+<p class="note"><b>O essencial.</b> Cresce sempre <b>a mesma percentagem</b> por unidade de tempo. Quanto maior fica, mais depressa cresce. <b>P(t) = a × b<sup>t</sup></b></p>
+<table><tbody><tr><th>Parâmetro</th><th>Significado</th></tr><tr><td><b>a</b></td><td>Valor inicial, P(0).</td></tr><tr><td><b>b</b></td><td>Fator de crescimento. Se b &gt; 1 cresce, se 0 &lt; b &lt; 1 decresce.</td></tr><tr><td><b>taxa</b></td><td>b = 1 + taxa. Se b = 1,05, cresce 5% por unidade de tempo. Se b = 0,9, diminui 10%.</td></tr></tbody></table>
+<p><b>Outras formas da mesma fórmula.</b> P(t) = P<sub>0</sub> × (1 + r)<sup>t</sup>, em que r é a taxa, e P(t) = a × e<sup>kt</sup>. Na segunda, se k &gt; 0 cresce e se k &lt; 0 decresce.</p>
+<p><b>Exemplo.</b> Uma cidade tem 10 000 habitantes e cresce 3% ao ano. P(t) = 10 000 × 1,03<sup>t</sup>. Ao fim de 5 anos, P(5) = 10 000 × 1,03<sup>5</sup> ≈ 11 593 habitantes.</p>
+<p><b>Como se reconhece numa tabela.</b> Os <b>quocientes</b> entre valores seguidos são (quase) iguais. 1000, 1100, 1210, 1331 multiplicam sempre por 1,1.</p>
+<p><b>Progressão geométrica.</b> O modelo exponencial discreto é uma progressão geométrica de razão q = b, u<sub>n+1</sub> = u<sub>n</sub> × q. É a mesma ideia dos juros compostos do 10.º ano.</p>
+<p><b>Tempo de duplicação.</b> É o tempo que a quantidade demora a ficar o dobro. Resolve-se P(t) = 2 × P(0) na calculadora, com a interseção de gráficos.</p>
+<p class="muted">Na calculadora, a regressão é a <b>exponencial</b> (ExpReg na TI, que dá a × b<sup>x</sup>. Exp na Casio, que tem as duas formas).</p>
+</details>
+
+<details class="card sec"><summary><h2>4. Modelo logístico</h2></summary>
+<p class="note"><b>O essencial.</b> Cresce depressa no início e depois abranda até se aproximar de um <b>valor máximo</b>, que não ultrapassa. O gráfico tem forma de <b>S</b>. <b>P(t) = c / (1 + a × e<sup>−bt</sup>)</b></p>
+<table><tbody><tr><th>Parâmetro</th><th>Significado</th></tr><tr><td><b>c</b></td><td><b>Capacidade máxima</b> (ou de suporte). É o valor para que P(t) tende quando t aumenta. A população aproxima-se de c mas nunca o ultrapassa.</td></tr><tr><td><b>a</b></td><td>Está ligado ao valor inicial. P(0) = c / (1 + a).</td></tr><tr><td><b>b</b></td><td>Rapidez do crescimento. Quanto maior, mais depressa se chega perto de c.</td></tr></tbody></table>
+<p><b>Exemplo.</b> P(t) = 900 / (1 + 8e<sup>−0,6t</sup>). Valor inicial P(0) = 900 / 9 = 100. Limite c = 900. Ao fim de 5 anos, P(5) ≈ 644.</p>
+<p><b>Ponto de inflexão.</b> O crescimento é mais rápido quando P(t) chega a <b>metade de c</b>. A partir daí começa a abrandar. No exemplo, isso acontece quando P(t) = 450.</p>
+<p><b>Quando se usa.</b> Quando há um <b>limite</b>, como o espaço, a comida, o número de clientes possíveis ou a capacidade de uma escola. Por isso é o mais realista para populações a longo prazo.</p>
+<p class="muted">Na calculadora, a regressão é a <b>logística</b> (Logistic na TI, Lgst na Casio). Ambas dão a forma c / (1 + a e<sup>−bx</sup>).</p>
+</details>
+
+<details class="card sec"><summary><h2>5. Modelo logarítmico</h2></summary>
+<p class="note"><b>O essencial.</b> Cresce sempre, mas <b>cada vez mais devagar</b>. Ao contrário do logístico, não tem limite. <b>P(t) = a + b ln t</b></p>
+<table><tbody><tr><th>Parâmetro</th><th>Significado</th></tr><tr><td><b>a</b></td><td>Valor quando t = 1, porque ln 1 = 0.</td></tr><tr><td><b>b</b></td><td>Se b &gt; 0 cresce, se b &lt; 0 decresce.</td></tr></tbody></table>
+<p><b>ln</b> é o logaritmo natural, a tecla <b>LN</b> da calculadora.</p>
+<p><b>Atenção.</b> ln só existe para números positivos. Por isso, na regressão logarítmica, os valores de t têm de ser maiores do que 0. Se a tabela começa em t = 0, a regressão dá erro. Nos exames, os modelos costumam vir já escritos com outra forma, como 2000 + 1000 ln(2t + 5).</p>
+<p><b>Exemplo.</b> b(t) = 140 + 602 ln(0,5t + 2) (exame 2017). Para t = 2, b(2) = 140 + 602 ln 3 ≈ 801.</p>
+<p><b>Quando se usa.</b> Em fenómenos que crescem muito no início e depois quase estabilizam, como vendas de bilhetes ou aprendizagem, mas sem um teto definido.</p>
+<p class="muted">Na calculadora, a regressão é a <b>logarítmica</b> (LnReg na TI, Log na Casio).</p>
+</details>
+
+<details class="card sec"><summary><h2>6. Comparar os quatro modelos</h2></summary>
+<p class="note"><b>O essencial.</b> Linear soma sempre o mesmo. Exponencial multiplica sempre pelo mesmo. Logístico cresce e para num limite. Logarítmico cresce cada vez mais devagar, sem limite.</p>
+<table><tbody><tr><th>Modelo</th><th>Fórmula</th><th>Como cresce</th><th>Tem limite?</th><th>Gráfico</th></tr>
+<tr><td><b>Linear</b></td><td>a t + b</td><td>Sempre a mesma quantidade</td><td>Não</td><td>Reta</td></tr>
+<tr><td><b>Exponencial</b></td><td>a × b<sup>t</sup></td><td>Sempre a mesma percentagem, cada vez mais depressa</td><td>Não (se b &gt; 1)</td><td>Curva que sobe cada vez mais</td></tr>
+<tr><td><b>Logístico</b></td><td>c / (1 + a e<sup>−bt</sup>)</td><td>Rápido no início, depois abranda</td><td><b>Sim, c</b></td><td>Forma de S</td></tr>
+<tr><td><b>Logarítmico</b></td><td>a + b ln t</td><td>Rápido no início, cada vez mais devagar</td><td>Não</td><td>Curva que se vai «deitando»</td></tr></tbody></table>
+<p><b>Linear contra exponencial.</b> Um modelo exponencial a crescer acaba sempre por ultrapassar um modelo linear, mesmo que comece mais abaixo. É por isso que em muitos exames se pergunta «a partir de que ano B passa a ser maior do que A».</p>
+<p><b>Logístico contra logarítmico.</b> Os dois abrandam. A diferença é que o logístico tem um teto (c) e o logarítmico não.</p>
+</details>
+
+<details class="card sec"><summary><h2>7. Escolher o melhor modelo</h2></summary>
+<p class="note"><b>O essencial.</b> Olha para a forma da nuvem de pontos, compara o r² e pensa no contexto.</p>
+<ol><li><b>Forma da nuvem de pontos.</b> Reta, curva a subir cada vez mais, S ou curva a abrandar.</li><li><b>Coeficiente de determinação r².</b> Quanto mais perto de 1, melhor o modelo se ajusta aos dados. Compara o r² das regressões linear, exponencial e logarítmica. A TI não dá r² na regressão logística.</li><li><b>Contexto.</b> Se a quantidade não pode crescer para sempre (há um limite de espaço, de clientes ou de lugares), o modelo logístico é o mais adequado, mesmo que outro tenha r² parecido.</li></ol>
+<p><b>Exemplo de resposta (exame 2008).</b> Para uma espécie numa reserva, o modelo logístico é melhor do que o linear, porque com o linear a população continuaria sempre a aumentar, o que não é realista.</p>
+</details>
+
+<details class="card sec"><summary><h2>8. Como responder no teste</h2></summary>
+<p class="note"><b>O essencial.</b> Nos exames de MACS, quando usas a calculadora, tens de <b>mostrar o que fizeste</b>. Se só escreves o resultado, perdes pontos.</p>
+<h3>Quando fazes uma regressão</h3><ul><li>Escreve as <b>listas</b> que introduziste (por exemplo L1 = {0, 1, 2, 3} e L2 = {120, 135, 149, 166}).</li><li>Indica o <b>tipo</b> de regressão.</li><li>Escreve os valores de a, b (e c) com o <b>arredondamento pedido</b>.</li><li>Escreve a <b>expressão final</b> do modelo.</li></ul>
+<h3>Quando resolves com o gráfico</h3><ul><li>Escreve as funções que introduziste (Y1 e Y2).</li><li>Faz um <b>esboço</b> do gráfico, com a janela usada.</li><li>Assinala o <b>ponto</b> relevante e escreve as suas coordenadas.</li><li>Responde à pergunta com uma frase e com as unidades.</li></ul>
+<h3>Arredondamentos</h3><p>Nos cálculos intermédios, guarda mais casas decimais do que as pedidas. Só arredondas no fim. Se o resultado é um número de pessoas ou de anos completos, pensa se faz sentido arredondar para cima ou para baixo.</p>
+<p class="muted">Os critérios de classificação dos exames dão pontos separados por cada lista introduzida e por cada parâmetro indicado.</p>
+</details>
+</section>
+
+<section class="panel" id="calc"><div class="card"><span class="tag">CALCULADORA GRÁFICA</span><h2>Passo a passo na calculadora</h2><p>Escolhe a tua calculadora. Os nomes das teclas estão em <b>negrito</b>.</p><div class="subnav" id="calcnav"><button type="button" class="active" data-calc="ca">Casio fx-9860GIII</button><button type="button" data-calc="ti">TI-84 Plus CE</button></div><p class="muted">Os passos da Casio servem também para a fx-CG50 e para a fx-9860GII, que têm os mesmos menus. Na tua calculadora, as funções escritas por cima das teclas F1 a F6 (Trace, Zoom, V-Window, Sketch, G-Solv) usam-se com <b>SHIFT</b>.</p></div>
+
+<div class="calc" id="calc-ti">
+<details class="card sec" open><summary><h2>1. Introduzir os dados</h2></summary><ol><li><b>STAT</b> → <b>1:Edit</b>.</li><li>Em <b>L1</b> escreve os valores de t (x). Em <b>L2</b> os valores de P (y). Carrega <b>ENTER</b> depois de cada número.</li><li>Para apagar uma lista antiga, sobe até ao nome (L1), carrega <b>CLEAR</b> e depois <b>ENTER</b>.</li></ol></details>
+<details class="card sec"><summary><h2>2. Ver o r² (fazer uma vez)</h2></summary><ol><li>Na TI-84 Plus CE, <b>MODE</b> → desce até <b>STAT DIAGNOSTICS</b> → escolhe <b>ON</b>.</li><li>Em modelos mais antigos, <b>2nd</b> <b>0</b> (CATALOG) → <b>DiagnosticOn</b> → <b>ENTER</b> <b>ENTER</b>.</li></ol><p class="muted">Sem isto, a calculadora não mostra o r. A regressão logística nunca mostra r².</p></details>
+<details class="card sec"><summary><h2>3. Nuvem de pontos</h2></summary><ol><li><b>2nd</b> <b>Y=</b> (STAT PLOT) → <b>1:Plot1</b> → <b>On</b>.</li><li>Type, o primeiro gráfico (pontos). Xlist <b>L1</b>, Ylist <b>L2</b>.</li><li><b>ZOOM</b> → <b>9:ZoomStat</b>. Aparecem os pontos.</li></ol></details>
+<details class="card sec"><summary><h2>4. Fazer a regressão</h2></summary><ol><li><b>STAT</b> → seta para a direita até <b>CALC</b>.</li><li>Escolhe o modelo:<table><tbody><tr><th>Modelo</th><th>Opção</th><th>Forma que dá</th></tr><tr><td>Linear</td><td><b>4:LinReg(ax+b)</b></td><td>y = ax + b</td></tr><tr><td>Logarítmico</td><td><b>9:LnReg</b></td><td>y = a + b ln x</td></tr><tr><td>Exponencial</td><td><b>0:ExpReg</b></td><td>y = a × b<sup>x</sup></td></tr><tr><td>Logístico</td><td><b>B:Logistic</b> (<b>ALPHA</b> <b>APPS</b>)</td><td>y = c / (1 + a e<sup>−bx</sup>)</td></tr></tbody></table></li><li>Confirma <b>Xlist: L1</b> e <b>Ylist: L2</b>.</li><li>Em <b>Store RegEQ</b>, carrega <b>VARS</b> → seta para a direita (Y-VARS) → <b>1:Function</b> → <b>Y1</b>. Assim o modelo fica guardado em Y1.</li><li>Desce até <b>Calculate</b> → <b>ENTER</b>. Aparecem a, b (c) e o r².</li></ol></details>
+<details class="card sec"><summary><h2>5. Calcular um valor do modelo</h2></summary><p>Exemplo, P(8).</p><ol><li><b>Opção A.</b> No ecrã principal, <b>VARS</b> → Y-VARS → <b>1:Function</b> → <b>Y1</b>, depois escreve <b>(8)</b> e <b>ENTER</b>. Fica Y1(8).</li><li><b>Opção B.</b> Com o gráfico aberto, <b>2nd</b> <b>TRACE</b> (CALC) → <b>1:value</b> → escreve <b>8</b> → <b>ENTER</b>.</li><li><b>Opção C.</b> Tabela, <b>2nd</b> <b>GRAPH</b> (TABLE). Para escolher o início e o passo, <b>2nd</b> <b>WINDOW</b> (TBLSET).</li></ol></details>
+<details class="card sec"><summary><h2>6. Resolver P(t) = valor (interseção)</h2></summary><p>Exemplo, quando é que P(t) chega a 1500?</p><ol><li><b>Y=</b>. Em Y1 está o modelo. Em <b>Y2</b> escreve <b>1500</b>.</li><li><b>WINDOW</b>. Escolhe Xmin, Xmax, Ymin e Ymax para se verem as duas linhas (por exemplo X de 0 a 20 e Y de 0 a 2000).</li><li><b>GRAPH</b>.</li><li><b>2nd</b> <b>TRACE</b> (CALC) → <b>5:intersect</b> → <b>ENTER</b> (primeira curva) → <b>ENTER</b> (segunda curva) → põe o cursor perto do ponto → <b>ENTER</b>.</li><li>Aparece X = … e Y = …. O X é o tempo.</li></ol><p class="muted">Para comparar dois modelos, põe um em Y1 e outro em Y2 e faz o mesmo.</p></details>
+</div>
+
+<div class="calc active" id="calc-ca">
+<details class="card sec" open><summary><h2>1. Introduzir os dados</h2></summary><ol><li><b>MENU</b> → ícone <b>STAT</b> (Statistics) → <b>EXE</b>.</li><li>Em <b>List 1</b> escreve os valores de t (x). Em <b>List 2</b> os valores de P (y). Carrega <b>EXE</b> depois de cada número.</li><li>Para apagar uma lista antiga, põe o cursor nela e procura <b>DEL-ALL</b> (ou DEL-A) nas teclas F, carregando em <b>F6</b> (▷) se não aparecer. Confirma com <b>F1</b> (Yes).</li></ol></details>
+<details class="card sec"><summary><h2>2. Nuvem de pontos</h2></summary><ol><li><b>F1</b> (GRAPH) → <b>F6</b> (SET). Graph Type <b>Scatter</b>, XList <b>List1</b>, YList <b>List2</b>. <b>EXIT</b>.</li><li><b>F1</b> (GPH1). Aparecem os pontos.</li></ol></details>
+<details class="card sec"><summary><h2>3. Fazer a regressão</h2></summary><ol><li>No ecrã das listas, <b>F2</b> (CALC) → <b>F6</b> (SET). Em 2Var XList escolhe <b>List1</b> e em 2Var YList <b>List2</b>. <b>EXIT</b>.</li><li><b>F2</b> (CALC) → <b>F3</b> (REG).</li><li>Escolhe o modelo:<table><tbody><tr><th>Modelo</th><th>Teclas</th><th>Forma que dá</th></tr><tr><td>Linear</td><td><b>F1</b> (X) → <b>F1</b> (ax+b)</td><td>y = ax + b</td></tr><tr><td>Logarítmico</td><td><b>F6</b> (▷) → <b>F1</b> (Log)</td><td>y = a + b ln x</td></tr><tr><td>Exponencial</td><td><b>F6</b> (▷) → <b>F2</b> (Exp) → <b>F2</b> (ab^x) ou <b>F1</b> (ae^bx)</td><td>y = a × b<sup>x</sup> ou y = a e<sup>bx</sup></td></tr><tr><td>Logístico</td><td><b>F6</b> (▷) → <b>F5</b> (Lgst)</td><td>y = c / (1 + a e<sup>−bx</sup>)</td></tr></tbody></table></li><li>Aparecem a, b (c), r e r².</li><li>Para guardar o modelo, <b>F5</b> (COPY) → escolhe <b>Y1</b> → <b>EXE</b>.</li></ol><p class="muted">Usa a forma de exponencial que o enunciado pede. Se não disser, a forma a × b<sup>x</sup> é a mais usada em MACS.</p></details>
+<details class="card sec"><summary><h2>4. Calcular um valor do modelo</h2></summary><p>Exemplo, P(8).</p><ol><li><b>MENU</b> → ícone <b>GRAPH</b>. Confirma que o modelo está em Y1.</li><li><b>F6</b> (DRAW) para ver o gráfico.</li><li><b>SHIFT</b> <b>F5</b> (G-SOLVE) → <b>F6</b> (▷) → <b>F1</b> (Y-CAL) → escreve <b>8</b> → <b>EXE</b>.</li><li>Em alternativa, <b>MENU</b> → ícone <b>TABLE</b>, com o início e o passo em <b>F5</b> (SET), e depois <b>F6</b> (TABLE).</li></ol></details>
+<details class="card sec"><summary><h2>5. Resolver P(t) = valor (interseção)</h2></summary><p>Exemplo, quando é que P(t) chega a 1500?</p><ol><li><b>MENU</b> → ícone <b>GRAPH</b>. Modelo em Y1. Em <b>Y2</b> escreve <b>1500</b>.</li><li><b>SHIFT</b> <b>F3</b> (V-WIN). Escolhe Xmin, Xmax, Ymin e Ymax para se verem as duas linhas.</li><li><b>F6</b> (DRAW).</li><li><b>SHIFT</b> <b>F5</b> (G-SOLVE) → <b>F5</b> (ISCT). Aparece o ponto de interseção com x e y.</li></ol><p class="muted">Também podes usar <b>X-CAL</b> em G-SOLVE para saber o x de um certo y, sem criar Y2.</p></details>
+</div>
+
+<div class="card"><h2>Treino com dados</h2><p>Introduz estes dados na tua calculadora e confirma se obténs os mesmos valores.</p>
+<details class="drill"><summary><b>Linear.</b> t: 0, 1, 2, 3, 4, 5 · P: 120, 135, 149, 166, 180, 194</summary><p>Regressão linear: a ≈ 14,91 e b ≈ 120,05, r² ≈ 0,9993. Modelo P(t) = 14,91t + 120,05. P(8) ≈ 239. P(t) = 250 quando t ≈ 8,7.</p></details>
+<details class="drill"><summary><b>Exponencial.</b> t: 0, 1, 2, 3, 4, 5 · P: 500, 560, 630, 705, 790, 885</summary><p>Regressão exponencial (a × b<sup>x</sup>): a ≈ 500,19 e b ≈ 1,1211, r² ≈ 0,99997. Cresce cerca de 12,1% por ano. P(8) ≈ 1248. Duplica ao fim de cerca de 6,1 anos. Chega a 1500 quando t ≈ 9,6. A regressão linear nestes dados dá r² ≈ 0,9937, mais baixo.</p></details>
+<details class="drill"><summary><b>Logarítmico.</b> t: 1, 2, 3, 4, 5, 6 · P: 20, 31, 37, 42, 45, 48</summary><p>Regressão logarítmica: a ≈ 20,05 e b ≈ 15,61, r² ≈ 0,9997. Modelo P(t) = 20,05 + 15,61 ln t. P(10) ≈ 56. Chega a 60 quando t ≈ 12,9. A regressão linear dá r² ≈ 0,934, muito pior.</p></details>
+<details class="drill"><summary><b>Logístico.</b> P(t) = 900 / (1 + 8e<sup>−0,6t</sup>)</summary><p>Escreve em Y1: 900/(1+8e^(−0,6X)). P(0) = 100. P(5) ≈ 644. Limite 900. Chega a 450 (metade do limite) quando t ≈ 3,5. Chega a 800 quando t ≈ 6,9.</p><p class="muted">Para escrever e<sup>x</sup> na Casio usa <b>SHIFT</b> <b>ln</b>, e para o X usa a tecla <b>X,θ,T</b>. O sinal menos do expoente é a tecla <b>(−)</b>, diferente da tecla de subtrair. Na TI, o e<sup>x</sup> é <b>2nd</b> <b>LN</b>.</p></details></div>
+
+<div class="card"><h2>Verificador de modelos</h2><p>Escolhe o modelo, escreve os parâmetros e o valor de t. Serve para confirmar as contas que fazes na calculadora.</p>
+<label>Modelo <select id="mType"><option value="lin">Linear, a t + b</option><option value="exp">Exponencial, a × b^t</option><option value="lgs">Logístico, c / (1 + a e^(−bt))</option><option value="log">Logarítmico, a + b ln t</option></select></label><br>
+<label>a <input id="ma" type="number" step="any" value="500.19"></label> <label>b <input id="mb" type="number" step="any" value="1.1211"></label> <label id="mcl">c <input id="mc" type="number" step="any" value="900"></label> <label>t <input id="mt" type="number" step="any" value="8"></label>
+<button type="button" id="mGo">Calcular</button><p id="mOut" class="feedback" aria-live="polite">Escolhe um modelo e carrega em Calcular.</p></div>
+</section>
+
+<section class="panel" id="cartoes"><div class="card"><span class="tag">ACTIVE RECALL</span><h2>Flashcards</h2><p>Tenta responder antes de revelar. Marca «Domino» só quando conseguires explicar sem olhar.</p><div class="flash"><span id="flashCat" class="tag"></span><strong id="flashQ"></strong><p id="flashA" class="hide"></p></div><p id="flashNum" class="muted"></p><div class="toolbar"><button type="button" class="secondary" id="prev">← Anterior</button><button type="button" id="reveal">Revelar resposta</button><button type="button" class="secondary" id="master">Domino ✓</button><button type="button" class="secondary" id="next">Seguinte →</button></div></div></section>
+
+<section class="panel" id="quiz"><div class="card"><span class="tag">QUIZ</span><h2>Testa os teus conhecimentos</h2><p id="qcount" class="muted"></p><div id="quizArea"></div><div class="toolbar"><button type="button" class="secondary" onclick="restartQuiz()">Recomeçar</button></div></div></section>
+
+<section class="panel" id="treino"><div class="subnav" id="trnav"><button type="button" class="active" data-sub="ex">1. Perguntas de exame</button><button type="button" data-sub="id">2. Que modelo é?</button><button type="button" data-sub="si">3. Teste simulado</button></div>
+<div class="sub active" id="sub-ex"><div class="card"><span class="tag">EXAMES NACIONAIS</span><h2>Perguntas reais de exame (Prova 835)</h2><p>Estas perguntas saíram em exames nacionais de MACS. Tenta resolver primeiro e só depois abre a resolução. As resoluções foram feitas para este site e não são as oficiais.</p></div><div id="exList"></div></div>
+<div class="sub" id="sub-id"><div class="card"><span class="tag">RECONHECER</span><h2>Que modelo é?</h2><p>Lê a descrição ou a tabela e escolhe o modelo.</p><div id="idList"></div></div></div>
+<div class="sub" id="sub-si"><div class="card"><span class="tag">SIMULADO</span><h2>Teste simulado</h2><p>Faz com a calculadora, sem olhar para as respostas. Usa os passos do separador Calculadora.</p>
+<h3>1. Um bairro novo</h3><p>O número de famílias num bairro, t anos após 2018, foi registado assim.</p><table><tbody><tr><th>t</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Famílias</th><td>120</td><td>135</td><td>149</td><td>166</td><td>180</td><td>194</td></tr></tbody></table>
+<ol class="alpha"><li>Determina, com a calculadora, a equação da reta de regressão (a e b às centésimas).</li><li>Estima o número de famílias em 2026.</li><li>Em que ano o número de famílias passa as 250?</li></ol>
+<h3>2. Uma app</h3><p>O número de utilizadores de uma app, em milhares, t meses após o lançamento, é dado por U(t) = 900 / (1 + 8e<sup>−0,6t</sup>).</p>
+<ol class="alpha"><li>Quantos utilizadores tinha a app no lançamento?</li><li>Para que valor tende o número de utilizadores? Justifica.</li><li>Ao fim de quantos meses completos se ultrapassam os 800 mil utilizadores? Resolve graficamente e apresenta o esboço com o ponto de interseção.</li></ol>
+<h3>3. Duas vilas</h3><p>A população da vila A é dada por A(t) = 1800e<sup>0,05t</sup> e a da vila B por B(t) = 2000 + 1000 ln(2t + 5), t anos após 2000.</p>
+<ol class="alpha"><li>Ao fim de quanto tempo duplica a população da vila A?</li><li>A partir de que ano a vila A passa a ter mais habitantes do que a vila B?</li><li>Qual dos dois modelos cresce cada vez mais depressa? Justifica.</li></ol>
+<details><summary>Ver resolução</summary>
+<p><b>1a.</b> L1 = {0, 1, 2, 3, 4, 5}, L2 = {120, 135, 149, 166, 180, 194}. Regressão linear: a ≈ 14,91 e b ≈ 120,05. Modelo F(t) = 14,91t + 120,05.</p>
+<p><b>1b.</b> 2026 corresponde a t = 8. F(8) ≈ 14,91 × 8 + 120,05 ≈ 239,3. Cerca de 239 famílias.</p>
+<p><b>1c.</b> Resolver F(t) = 250 com a interseção de Y1 = 14,91X + 120,05 e Y2 = 250. Dá t ≈ 8,7. Como t = 8 dá menos de 250 e t = 9 dá mais, passa as 250 em 2027 (t = 9).</p>
+<p><b>2a.</b> U(0) = 900 / (1 + 8) = 100. Tinha 100 mil utilizadores.</p>
+<p><b>2b.</b> Tende para 900 mil. Quando t aumenta, e<sup>−0,6t</sup> fica cada vez mais perto de 0, por isso U(t) fica cada vez mais perto de 900 / 1 = 900. É o valor c do modelo logístico.</p>
+<p><b>2c.</b> Y1 = 900/(1+8e^(−0,6X)), Y2 = 800. Janela, por exemplo X de 0 a 12 e Y de 0 a 1000. A interseção é em X ≈ 6,93. Ao fim de <b>7 meses</b> completos ultrapassam-se os 800 mil.</p>
+<p><b>3a.</b> Resolver A(t) = 3600. Interseção de Y1 = 1800e^(0,05X) com Y2 = 3600 em X ≈ 13,86. Duplica ao fim de cerca de 14 anos.</p>
+<p><b>3b.</b> Interseção de Y1 = A(t) com Y2 = B(t). Com a tabela, A(23) ≈ 5685 &lt; B(23) ≈ 5932 e A(24) ≈ 5976 &gt; B(24) ≈ 5970. A vila A passa a ter mais habitantes em <b>2024</b> (t = 24).</p>
+<p><b>3c.</b> O modelo exponencial (vila A). Cresce sempre a mesma percentagem, por isso cada ano ganha mais habitantes do que no anterior. O logarítmico cresce cada vez mais devagar.</p></details></div></div>
+</section>
+
+<section class="panel" id="resumo"><div class="card"><span class="tag">REVISÃO RÁPIDA</span><h2>Resumo para o teste</h2><p class="muted">Uma folha com o essencial. Lê-a no fim do estudo e na véspera.</p><button type="button" class="secondary" onclick="window.print()">Imprimir ou guardar em PDF</button>
+<h3>Os quatro modelos</h3>
+<table><tbody><tr><th>Modelo</th><th>Fórmula</th><th>Ideia</th><th>Calculadora (TI / Casio)</th></tr>
+<tr><td>Linear</td><td>P(t) = a t + b</td><td>Soma sempre o mesmo. Reta. b é o valor inicial e a o aumento por unidade de tempo.</td><td>LinReg(ax+b) / X</td></tr>
+<tr><td>Exponencial</td><td>P(t) = a × b<sup>t</sup></td><td>Multiplica sempre pelo mesmo. a é o valor inicial e b = 1 + taxa. Se b &gt; 1 cresce, se 0 &lt; b &lt; 1 decresce.</td><td>ExpReg / Exp</td></tr>
+<tr><td>Logístico</td><td>P(t) = c / (1 + a e<sup>−bt</sup>)</td><td>Forma de S. Tende para c, a capacidade máxima. P(0) = c / (1 + a). Cresce mais depressa quando P = c / 2.</td><td>Logistic / Lgst</td></tr>
+<tr><td>Logarítmico</td><td>P(t) = a + b ln t</td><td>Cresce cada vez mais devagar, sem limite. Só para t &gt; 0.</td><td>LnReg / Log</td></tr></tbody></table>
+<h3>Reconhecer numa tabela</h3><ul><li>Diferenças iguais, modelo linear (progressão aritmética).</li><li>Quocientes iguais, modelo exponencial (progressão geométrica).</li><li>Sobe e estabiliza num valor, modelo logístico.</li><li>Sobe cada vez menos, sem parar, modelo logarítmico.</li></ul>
+<h3>Escolher o modelo</h3><ul><li>Forma da nuvem de pontos.</li><li>r² mais perto de 1.</li><li>Contexto. Se há limite, logístico.</li></ul>
+<h3>Na calculadora</h3><ul><li>Listas, regressão, guardar em Y1.</li><li>Valor, Y1(t) ou value / Y-CAL.</li><li>Quando chega a um valor, interseção de Y1 com Y2.</li></ul>
+<h3>No teste</h3><ul><li>Escreve as listas, o tipo de regressão e os parâmetros com o arredondamento pedido.</li><li>Nas resoluções gráficas, esboço, janela e coordenadas do ponto.</li><li>Atenção ao t = 0 e ao ano a que corresponde.</li><li>Arredonda só no fim.</li></ul></div></section>
+
+<section class="panel" id="fontes"><div class="card"><span class="tag">FONTES</span><h2>Fontes e recursos de estudo</h2><p>As respostas-modelo e os exercícios de treino foram feitos para este site. As perguntas de exame vêm das provas nacionais de MACS (Prova 835).</p>
+<h3>Programa</h3><ul><li><a href="https://www.dge.mec.pt/sites/default/files/Curriculo/Aprendizagens_Essenciais/11_macs.pdf" target="_blank" rel="noopener">Aprendizagens Essenciais de MACS, 11.º ano (DGE)</a></li></ul>
+<h3>Fichas do #EstudoEmCasa (DGE)</h3><ul>
+<li><a href="https://estudoautonomo.dge.mec.pt/sites/default/files/inline-files/27_MACS_11%C2%BA%20Ano_Modelo%20linear_.pdf" target="_blank" rel="noopener">Modelo linear</a></li>
+<li><a href="https://estudoautonomo.dge.mec.pt/sites/default/files/inline-files/35_MACS_11_Ano_Modelos%20de%20Fun%C3%A7%C3%B5es%20Exponenciais%20Regress%C3%A3o%20Exponencial.pdf" target="_blank" rel="noopener">Regressão exponencial</a></li>
+<li><a href="https://estudoautonomo.dge.mec.pt/sites/default/files/inline-files/38_MACS_11_Ano_Modelo%20da%20fun%C3%A7%C3%A3o%20log%C3%ADstica.pdf" target="_blank" rel="noopener">Modelo da função logística</a></li>
+<li><a href="https://estudoautonomo.dge.mec.pt/sites/default/files/inline-files/39_MACS_11_Ano_As%20fun%C3%A7%C3%B5es%20e%20o%20Mar.pdf" target="_blank" rel="noopener">Modelos populacionais, exercícios</a></li></ul>
+<h3>Exames nacionais</h3><ul><li><a href="https://www.examesnacionais.com.pt/exercicio-exame/2014-11ano-matemtica-aplicada-s-cincias-sociais-835-2-fase-32/" target="_blank" rel="noopener">Exame 2014, 2.ª fase, item 3.2 (exponencial e logarítmico)</a></li><li><a href="https://www.examesnacionais.com.pt/exercicio-exame/2017-11ano-matemtica-aplicada-s-cincias-sociais-835-1-fase-51/" target="_blank" rel="noopener">Exame 2017, 1.ª fase, item 5.1 (logarítmico)</a></li><li><a href="https://www.examesnacionais.com.pt/exercicio-exame/2012-11ano-matemtica-aplicada-s-cincias-sociais-835-1-fase-32/" target="_blank" rel="noopener">Exame 2012, 1.ª fase, item 3.2 (regressão logística)</a></li><li><a href="https://www.examesnacionais.com.pt/exercicio-exame/2008-11ano-matemtica-aplicada-s-cincias-sociais-835-2-fase-23/" target="_blank" rel="noopener">Exame 2008, 2.ª fase (logístico contra linear)</a></li></ul>
+<h3>Calculadoras</h3><ul><li><a href="https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/11925" target="_blank" rel="noopener">Texas Instruments, regressão logística na TI-84</a></li><li><a href="https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/troubleshooting-messages-unexpected-results/34424" target="_blank" rel="noopener">Texas Instruments, mostrar r e r²</a></li><li><a href="https://support.casio.com/pt/manual/004/fx-CG50_Soft_PT.pdf" target="_blank" rel="noopener">Casio, manual da fx-CG50 em português (menus iguais aos da fx-9860GIII)</a></li></ul></div></section>
+</main>
+<script>
+const cards=[
+["BASE","O que representa t = 0 num modelo?","O início da contagem do tempo. Se t são anos após 2010, então t = 0 é 2010 e t = 8 é 2018."],
+["BASE","O que é interpolar e extrapolar?","Interpolar é estimar dentro do intervalo dos dados. Extrapolar é prever fora dele. A extrapolação é menos fiável."],
+["BASE","Qual a diferença entre modelo discreto e contínuo?","No discreto, t só toma valores inteiros (0, 1, 2…). No contínuo, t pode tomar qualquer valor, como 2,5."],
+["LINEAR","Qual é a fórmula do modelo linear?","P(t) = a t + b. b é o valor inicial e a é quanto aumenta (ou diminui) por unidade de tempo."],
+["LINEAR","Como se reconhece um modelo linear numa tabela?","As diferenças entre valores seguidos são iguais (ou quase). Soma sempre o mesmo."],
+["LINEAR","Que progressão corresponde ao modelo linear?","Uma progressão aritmética. Cada termo é o anterior mais a razão r."],
+["EXPONENCIAL","Qual é a fórmula do modelo exponencial?","P(t) = a × b^t. a é o valor inicial e b é o fator de crescimento."],
+["EXPONENCIAL","Como se tira a taxa de crescimento do b?","b = 1 + taxa. Se b = 1,05, cresce 5%. Se b = 0,9, diminui 10%."],
+["EXPONENCIAL","Quando é que um modelo exponencial decresce?","Quando 0 < b < 1 (ou, na forma a e^(kt), quando k < 0)."],
+["EXPONENCIAL","Como se reconhece um modelo exponencial numa tabela?","Os quocientes entre valores seguidos são iguais (ou quase). Multiplica sempre pelo mesmo."],
+["EXPONENCIAL","Que progressão corresponde ao modelo exponencial?","Uma progressão geométrica. Cada termo é o anterior vezes a razão q."],
+["EXPONENCIAL","O que é o tempo de duplicação?","O tempo que a quantidade demora a ficar o dobro. Resolve-se P(t) = 2 × P(0), por exemplo com a interseção de gráficos."],
+["LOGÍSTICO","Qual é a fórmula do modelo logístico?","P(t) = c / (1 + a e^(−bt))."],
+["LOGÍSTICO","O que representa c no modelo logístico?","A capacidade máxima. É o valor para que P(t) tende quando t aumenta, e que não é ultrapassado."],
+["LOGÍSTICO","Como se calcula o valor inicial no modelo logístico?","P(0) = c / (1 + a), porque e^0 = 1."],
+["LOGÍSTICO","Qual a forma do gráfico logístico?","Forma de S. Cresce devagar, depois depressa, depois abranda até se aproximar de c."],
+["LOGÍSTICO","Quando é que o crescimento logístico é mais rápido?","Quando P(t) chega a metade de c. É o ponto de inflexão."],
+["LOGÍSTICO","Quando se deve escolher o modelo logístico?","Quando há um limite para o crescimento, como espaço, alimento, clientes ou lugares."],
+["LOGARÍTMICO","Qual é a fórmula do modelo logarítmico?","P(t) = a + b ln t. Cresce sempre, mas cada vez mais devagar."],
+["LOGARÍTMICO","Qual a diferença entre logarítmico e logístico?","Os dois abrandam, mas o logístico tem um limite (c) e o logarítmico não tem."],
+["LOGARÍTMICO","Porque é que a regressão logarítmica não aceita t = 0?","Porque ln 0 não existe. Os valores de t têm de ser positivos."],
+["ESCOLHER","Para que serve o r²?","Mede o ajuste do modelo aos dados. Quanto mais perto de 1, melhor."],
+["ESCOLHER","Que três coisas olhas para escolher o modelo?","A forma da nuvem de pontos, o r² e o contexto (há ou não um limite?)."],
+["ESCOLHER","Um modelo exponencial a crescer ultrapassa sempre um linear?","Sim. Mais cedo ou mais tarde, porque cresce sempre a mesma percentagem e ganha cada vez mais."],
+["CALCULADORA","Que regressões usas na TI-84?","LinReg(ax+b) linear, ExpReg exponencial, Logistic logístico, LnReg logarítmico. Todas em STAT → CALC."],
+["CALCULADORA","Que regressões usas na Casio fx-9860GIII?","Em CALC → REG. X linear, Exp exponencial, Lgst logístico, Log logarítmico."],
+["CALCULADORA","Como descobres quando o modelo chega a um valor?","Põe o modelo em Y1 e o valor em Y2 e procura a interseção dos gráficos."],
+["TESTE","O que tens de escrever quando usas uma regressão?","As listas introduzidas, o tipo de regressão, os parâmetros com o arredondamento pedido e a expressão do modelo."],
+["TESTE","O que tens de mostrar numa resolução gráfica?","As funções introduzidas, um esboço com a janela, o ponto relevante com as coordenadas e a resposta."]];
+let ci=0;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const keys=cards.map(c=>c[1]);
+let mastered=store.get('macsMastered',[]);if(!Array.isArray(mastered))mastered=[];mastered=mastered.filter(k=>typeof k==='string'&&keys.includes(k));
+function isM(){return mastered.includes(cards[ci][1])}
+function stats(){const n=mastered.length;document.getElementById('stats').textContent=n+' de '+cards.length+' cartões dominados · Progresso guardado neste dispositivo';document.getElementById('progress').style.width=(n/cards.length*100)+'%';document.getElementById('progressText').textContent=n+' de '+cards.length+' cartões dominados.'}
+function renderCard(){const c=cards[ci];flashCat.textContent=c[0];flashQ.textContent=c[1];flashA.textContent=c[2];flashA.classList.add('hide');flashNum.textContent='Cartão '+(ci+1)+' de '+cards.length;master.textContent=isM()?'Desmarcar ✓':'Domino ✓';reveal.classList.remove('hide')}
+reveal.onclick=()=>{flashA.classList.remove('hide');reveal.classList.add('hide')};
+master.onclick=()=>{const k=cards[ci][1];if(isM()){mastered=mastered.filter(x=>x!==k);store.set('macsMastered',mastered);stats();renderCard()}else{mastered.push(k);store.set('macsMastered',mastered);stats();ci=(ci+1)%cards.length;renderCard()}};
+next.onclick=()=>{ci=(ci+1)%cards.length;renderCard()};prev.onclick=()=>{ci=(ci-1+cards.length)%cards.length;renderCard()};renderCard();stats();
+
+const qs=[
+{k:'vf',q:'No modelo linear, a população aumenta sempre a mesma percentagem.',a:false,exp:'Aumenta sempre a mesma quantidade. A mesma percentagem é o modelo exponencial.'},
+{k:'vf',q:'No modelo P(t) = 2000 × 0,95^t, a população diminui 5% por ano.',a:true,exp:'b = 0,95 = 1 − 0,05. Diminui 5% por ano.'},
+{k:'vf',q:'No modelo logístico, a população pode ultrapassar o valor c.',a:false,exp:'c é a capacidade máxima. A população aproxima-se de c mas não o ultrapassa.'},
+{k:'vf',q:'O modelo logarítmico tem um valor máximo que nunca ultrapassa.',a:false,exp:'O logarítmico cresce cada vez mais devagar, mas sem limite. Quem tem limite é o logístico.'},
+{k:'vf',q:'Quanto mais perto de 1 estiver o r², melhor o modelo se ajusta aos dados.',a:true,exp:'O r² mede a qualidade do ajuste.'},
+{k:'vf',q:'Extrapolar é mais fiável do que interpolar.',a:false,exp:'Ao extrapolar prevês fora dos dados, onde o comportamento pode mudar. É menos fiável.'},
+{k:'vf',q:'Uma progressão geométrica corresponde a um crescimento exponencial.',a:true,exp:'Cada termo é o anterior multiplicado pela mesma razão.'},
+{k:'vf',q:'Na TI-84, a regressão logística mostra o valor de r².',a:false,exp:'A TI não calcula r nem r² para a regressão logística.'},
+{k:'vf',q:'Se t são anos após 2015, então o ano 2022 corresponde a t = 7.',a:true,exp:'2022 − 2015 = 7.'},
+{k:'mc',q:'Uma população tem 500 indivíduos e aumenta 40 por ano. Que modelo a descreve?',o:['P(t) = 40t + 500','P(t) = 500 × 1,4^t','P(t) = 500 × 40^t','P(t) = 500 + 40 ln t'],exp:'Aumenta sempre a mesma quantidade, por isso é linear.'},
+{k:'mc',q:'Uma população tem 500 indivíduos e aumenta 4% por ano. Que modelo a descreve?',o:['P(t) = 500 × 1,04^t','P(t) = 4t + 500','P(t) = 500 × 0,04^t','P(t) = 500 × 4^t'],exp:'Aumenta a mesma percentagem, por isso é exponencial com b = 1 + 0,04.'},
+{k:'mc',q:'No modelo P(t) = 1200 / (1 + 5e^(−0,3t)), qual é o valor inicial?',o:['200','1200','240','1000'],exp:'P(0) = 1200 / (1 + 5) = 200.'},
+{k:'mc',q:'No modelo P(t) = 1200 / (1 + 5e^(−0,3t)), para que valor tende P(t)?',o:['1200','200','5','0,3'],exp:'É o valor c do modelo logístico.'},
+{k:'mc',q:'Valores de uma tabela: 200, 220, 242, 266,2. Que modelo se ajusta?',o:['Exponencial','Linear','Logístico','Logarítmico'],exp:'Cada valor é o anterior × 1,1. Quocientes iguais, modelo exponencial.'},
+{k:'mc',q:'Valores de uma tabela: 200, 230, 260, 290. Que modelo se ajusta?',o:['Linear','Exponencial','Logístico','Logarítmico'],exp:'Aumenta sempre 30. Diferenças iguais, modelo linear.'},
+{k:'mc',q:'O número de alunos de uma escola com 600 lugares cresce e estabiliza. Que modelo é mais adequado?',o:['Logístico','Linear','Exponencial','Logarítmico'],exp:'Há um limite (a capacidade da escola), por isso é o logístico.'},
+{k:'mc',q:'No modelo a + b ln t, qual é o valor de P(1)?',o:['a','b','0','a + b'],exp:'ln 1 = 0, por isso P(1) = a.'},
+{k:'mc',q:'Que opção da TI-84 dá um modelo da forma a × b^x?',o:['ExpReg','LnReg','LinReg(ax+b)','Logistic'],exp:'ExpReg dá a regressão exponencial a × b^x.'},
+{k:'mc',q:'Na Casio fx-9860GIII, que tecla de REG dá a regressão logística?',o:['Lgst','Log','Exp','X'],exp:'Lgst é a logística. Log é a logarítmica.'},
+{k:'mc',q:'Para saber quando P(t) chega a 1000, o que fazes na calculadora?',o:['Interseção de Y1 = P(t) com Y2 = 1000','Calculo P(1000)','Faço uma regressão linear','Calculo o r²'],exp:'O t procurado é a abcissa do ponto de interseção.'},
+{k:'mc',q:'P(t) = 300 × 1,2^t. Quanto é P(2)?',o:['432','360','720','672'],exp:'300 × 1,2² = 300 × 1,44 = 432.'},
+{k:'vfj',q:'O modelo logístico é mais realista do que o exponencial para uma população num espaço limitado.',a:true,o:['O logístico tem um valor máximo, e num espaço limitado a população não pode crescer para sempre.','O logístico cresce sempre mais depressa.','O logístico tem sempre r² igual a 1.'],exp:'O exponencial cresceria sem limite.'},
+{k:'vfj',q:'Num modelo exponencial com b = 1,1, o aumento anual é sempre o mesmo número de indivíduos.',a:false,o:['O aumento é sempre 10% do valor do ano anterior, e esse valor vai crescendo.','O aumento é sempre 1,1 indivíduos.','O modelo exponencial decresce com b = 1,1.'],exp:'O que é constante é a percentagem, não a quantidade.'},
+{k:'vfj',q:'A regressão logarítmica pode ser feita com t = 0 na lista.',a:false,o:['ln 0 não existe, por isso todos os valores de t têm de ser positivos.','A calculadora ignora o t = 0.','O modelo logarítmico só usa t negativos.'],exp:'Se os dados começam em t = 0, é preciso mudar a contagem do tempo.'}];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+const KIND={vf:'Verdadeiro ou falso',mc:'Escolha múltipla',vfj:'Verdadeiro ou falso com justificação'};
+let order=[],qi=0,score=0,wrong=[],done=false,stage=0;
+function draw(q,opts,title){quizArea.innerHTML='';const h=document.createElement('h3');h.textContent=title;quizArea.appendChild(h);const box=document.createElement('div');opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='option';b.textContent=o.t;b.onclick=()=>pick(q,o,box);box.appendChild(b)});quizArea.appendChild(box);const fb=document.createElement('div');fb.id='fb';fb.setAttribute('aria-live','polite');quizArea.appendChild(fb)}
+function renderQuiz(){done=false;stage=0;const q=order[qi];qcount.textContent='Pergunta '+(qi+1)+' de '+order.length+' · '+KIND[q.k];const opts=q.k==='mc'?shuffle(q.o.map((t,i)=>({t,ok:i===0}))):[{t:'Verdadeiro',ok:q.a===true},{t:'Falso',ok:q.a===false}];draw(q,opts,q.q)}
+function mark(box,o){box.querySelectorAll('.option').forEach(b=>{b.disabled=true;if(b.textContent===o.t)b.classList.add(o.ok?'correct':'wrong')})}
+function finish(q,ok,extra){done=true;const fb=document.getElementById('fb');if(ok)score++;else wrong.push(q);fb.innerHTML='<div class="feedback '+(ok?'good':'bad')+'"><b>'+(ok?'Correto!':'Ainda não.')+'</b> '+esc(extra||'')+' '+esc(q.exp)+'</div>';const n=document.createElement('button');n.type='button';n.id='qnext';n.textContent=qi===order.length-1?'Ver resultado':'Seguinte';n.onclick=nextQ;quizArea.appendChild(n)}
+function pick(q,o,box){if(done)return;const btns=[...box.querySelectorAll('.option')];mark(box,o);if(!o.ok){const right=q.k==='mc'?q.o[0]:(stage===1?q.o[0]:(q.a?'Verdadeiro':'Falso'));btns.forEach(b=>{if(b.textContent===right)b.classList.add('correct')})}
+ if(q.k==='vfj'&&stage===0){if(!o.ok){finish(q,false,'Resposta correta: '+(q.a?'Verdadeiro.':'Falso.'));return}stage=1;draw(q,shuffle(q.o.map((t,i)=>({t,ok:i===0}))),'Justifica a tua resposta: «'+q.q+'»');return}
+ if(q.k==='vfj'){finish(q,o.ok,o.ok?'':'Justificação correta: '+q.o[0]);return}
+ if(q.k==='vf'){finish(q,o.ok,'Resposta: '+(q.a?'Verdadeiro.':'Falso.'));return}
+ finish(q,o.ok,o.ok?'':'Resposta: '+q.o[0])}
+function nextQ(){qi++;if(qi===order.length){const p=Math.round(score/order.length*100);let h='<h3>Resultado: '+score+'/'+order.length+' ('+p+'%)</h3><p>'+(p>=80?'Muito bem! Avança para os exercícios.':p>=60?'Bom começo. Revê os erros e repete.':'Revê a secção Aprender e tenta outra vez.')+'</p>';if(wrong.length)h+='<p><b>Para rever:</b></p><ul class="review">'+wrong.map(q=>'<li><b>'+esc(q.q)+'</b> '+esc(q.exp)+'</li>').join('')+'</ul>';const best=Math.max(store.get('macsBest',0)||0,p);store.set('macsBest',best);h+='<p class="muted">Melhor resultado neste dispositivo: '+best+'%.</p><button type="button" onclick="restartQuiz()">Repetir quiz</button>';quizArea.innerHTML=h;qcount.textContent='Quiz concluído'}else renderQuiz()}
+window.nextQ=nextQ;window.restartQuiz=()=>{order=shuffle(qs);qi=0;score=0;wrong=[];renderQuiz()};window.restartQuiz();
+
+const EX=[
+["Exame 2014, 2.ª fase · Exponencial","A população de Peso, t anos após 1 de junho de 2000, é dada por P(t) = 1800 e^(0,05t). Determine o tempo necessário para a população de Peso duplicar.","A população inicial é P(0) = 1800, por isso o dobro é 3600. Na calculadora, Y1 = 1800e^(0,05X) e Y2 = 3600. A interseção é em X ≈ 13,86. A população duplica ao fim de cerca de 14 anos."],
+["Exame 2014, 2.ª fase · Exponencial e logarítmico","A população de Neiva é dada por N(t) = 2000 + 1000 ln(2t + 5) e a de Peso por P(t) = 1800 e^(0,05t). Determine, recorrendo às potencialidades gráficas da calculadora, o número mínimo de anos ao fim dos quais se estima que Peso tenha mais habitantes do que Neiva.","Y1 = 1800e^(0,05X) e Y2 = 2000 + 1000ln(2X + 5). Os gráficos cruzam-se perto de X = 24. Com a tabela, P(23) ≈ 5685 e N(23) ≈ 5932, por isso Peso ainda tem menos. P(24) ≈ 5976 e N(24) ≈ 5970, por isso Peso já tem mais. Ao fim de 24 anos. No exame, apresenta o esboço dos dois gráficos e o ponto de interseção."],
+["Exame 2017, 1.ª fase · Logarítmico","A bilheteira online abriu às zero horas de 10 de junho de 2000. O número total de bilhetes vendidos ao fim de t dias é b(t) = 140 + 602 ln(0,5t + 2). Quantos bilhetes foram vendidos no dia 12 de junho?","O dia 12 começa em t = 2 e acaba em t = 3. b(2) = 140 + 602 ln 3 ≈ 801. b(3) = 140 + 602 ln 3,5 ≈ 894. No dia 12 venderam-se 894 − 801 = 93 bilhetes. Atenção, b(t) é o total acumulado, por isso os bilhetes de um só dia são uma diferença."],
+["Exame 2012, 2.ª fase · Logarítmico","O número de milhares de unidades de sangue recolhidas, t anos após o final de 2006, é A(t) = 100 ln(4 + 0,49t). Determine o número aproximado de milhares de unidades que serão recolhidas em 2018.","2018 corresponde a t = 12. A(12) = 100 ln(4 + 0,49 × 12) = 100 ln 9,88 ≈ 229. Cerca de 229 milhares de unidades."],
+["Exame 2017, 2.ª fase · Logístico (adaptada)","O número de alunos matriculados numa escola, t anos após a inauguração, é A(t) = 2350 / (1 + 5e^(−0,43t)). a) Quantos alunos havia no primeiro ano? b) Para que valor tende o número de alunos? c) Em que ano se ultrapassam os 2000 alunos?","a) A(0) = 2350 / 6 ≈ 392 alunos. b) Tende para 2350, o valor c do modelo logístico, porque e^(−0,43t) se aproxima de 0. c) Interseção de Y1 = A(t) com Y2 = 2000 em X ≈ 7,8. A(7) ≈ 1885 e A(8) ≈ 2025. Ultrapassa os 2000 no 8.º ano após a inauguração (t = 8)."],
+["Exame 2022, 1.ª fase · Logarítmico e exponencial (adaptada)","O número de plantas das espécies A e B, em centenas, t meses após o início de um projeto, é A(t) = 30 + 10 ln(t³ + 1) e B(t) = 10 + 1,26^t. Ao fim de quantos meses as duas espécies têm o mesmo número de plantas?","Y1 = 30 + 10ln(X³ + 1) e Y2 = 10 + 1,26^X. A interseção é em X ≈ 20,4. Ao fim de cerca de 20,4 meses. Antes disso há mais plantas A. Depois há mais plantas B, porque o modelo exponencial acaba por ultrapassar o logarítmico."],
+["Exame 2012, 1.ª fase · Regressão logística","Um modelo que se ajusta à nuvem de pontos das vendas V de computadores, em função de t, é da forma V(t) = c / (1 + a e^(−bt)). Determine as constantes a, b e c, recorrendo à calculadora, com arredondamento às centésimas.","Passos. 1) Introduzir os valores de t em L1 e os de V em L2. 2) Fazer a regressão logística (Logistic na TI, Lgst na Casio). 3) Escrever a, b e c às centésimas. Nos critérios deste exame havia pontos separados por apresentar a lista t, por apresentar a lista V e por cada uma das constantes. Por isso escreve sempre as listas."],
+["Exame 2008, 2.ª fase · Escolher o modelo","Para uma espécie em vias de extinção numa reserva, indique, justificando, qual dos modelos, o de regressão linear ou o logístico, interpreta melhor a situação.","O modelo que interpreta melhor a situação é o logístico. Com o modelo linear, a população continuaria a aumentar sempre ao longo dos anos, o que não é realista numa reserva com espaço e alimento limitados. O logístico aproxima-se de um valor máximo. Na resposta tens de excluir o linear e dar uma razão para escolher o logístico."]];
+document.getElementById('exList').innerHTML=EX.map(x=>'<details class="card"><summary><span class="tag">'+esc(x[0])+'</span> <b>'+esc(x[1])+'</b></summary><p>'+esc(x[2])+'</p></details>').join('');
+
+function mkSel(list,lab){const sel=document.createElement('select');sel.setAttribute('aria-label',lab);const o0=document.createElement('option');o0.value='';o0.textContent=lab+'…';sel.append(o0);list.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t;sel.append(o)});return sel}
+function drill(target,list,lab,items){const box=document.getElementById(target);items.forEach(x=>{const d=document.createElement('div');d.className='drill';const p=document.createElement('blockquote');p.textContent=x[0];const sel=mkSel(list,lab);const r=document.createElement('div');r.className='res';r.setAttribute('aria-live','polite');sel.onchange=()=>{if(sel.value===''){r.className='res';r.textContent='';return}const ok=list[sel.value]===x[1];r.className='res feedback '+(ok?'good':'bad');r.textContent=(ok?'Correto! ':'Não. Resposta: '+x[1]+'. ')+x[2]};d.append(p,sel,r);box.append(d)})}
+drill('idList',['Linear','Exponencial','Logístico','Logarítmico'],'Modelo',[
+["Tabela: 50, 65, 80, 95, 110","Linear","Aumenta sempre 15. Diferenças iguais."],
+["Tabela: 50, 75, 112,5, 168,75","Exponencial","Multiplica sempre por 1,5. Quocientes iguais."],
+["Tabela: 100, 300, 700, 900, 970, 990, 998","Logístico","Cresce depressa e depois estabiliza perto de 1000."],
+["Tabela: 10, 21, 27, 31, 34, 37, 39","Logarítmico","Cresce cada vez menos, mas continua a crescer, sem estabilizar num valor."],
+["Uma conta bancária rende 2% ao ano de juros compostos.","Exponencial","A mesma percentagem todos os anos."],
+["Um tanque perde 3 litros de água por hora.","Linear","Diminui sempre a mesma quantidade (a < 0)."],
+["A doença espalha-se numa aldeia de 800 pessoas até quase todos terem sido infetados.","Logístico","Há um limite, as 800 pessoas."],
+["O número de seguidores sobe muito na primeira semana e depois cada vez mais devagar, sem um máximo previsto.","Logarítmico","Abranda sempre, mas sem teto."],
+["P(t) = 400 × 0,8^t","Exponencial","É da forma a × b^t, com b = 0,8 (diminui 20%)."],
+["P(t) = 5000 / (1 + 9e^(−0,2t))","Logístico","É da forma c / (1 + a e^(−bt)), com limite 5000."],
+["P(t) = 35 + 12 ln t","Logarítmico","É da forma a + b ln t."],
+["P(t) = −2,5t + 80","Linear","É da forma a t + b, com a = −2,5 (decresce)."]]);
+
+const mType=document.getElementById('mType'),mcl=document.getElementById('mcl');
+function mUpd(){mcl.style.display=mType.value==='lgs'?'':'none'}mType.onchange=mUpd;mUpd();
+document.getElementById('mGo').onclick=()=>{const a=+document.getElementById('ma').value,b=+document.getElementById('mb').value,c=+document.getElementById('mc').value,t=+document.getElementById('mt').value,o=document.getElementById('mOut');let v,f;
+ if(mType.value==='lin'){v=a*t+b;f=a+' × '+t+' + '+b}
+ else if(mType.value==='exp'){v=a*Math.pow(b,t);f=a+' × '+b+'^'+t}
+ else if(mType.value==='lgs'){v=c/(1+a*Math.exp(-b*t));f=c+' / (1 + '+a+' × e^(−'+b+' × '+t+'))'}
+ else{if(t<=0){o.className='feedback bad';o.textContent='No modelo logarítmico, t tem de ser maior do que 0.';return}v=a+b*Math.log(t);f=a+' + '+b+' × ln '+t}
+ if(!isFinite(v)){o.className='feedback bad';o.textContent='Não foi possível calcular. Confirma os valores.';return}
+ o.className='feedback good';o.textContent='P('+t+') = '+f+' ≈ '+v.toLocaleString('pt-PT',{maximumFractionDigits:4})};
+
+function wireSub(navId,prefix,attr){document.querySelectorAll('#'+navId+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+navId+' button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.'+prefix).forEach(x=>x.classList.toggle('active',x.id===prefix+'-'+b.dataset[attr]))})}
+wireSub('calcnav','calc','calc');wireSub('trnav','sub','sub');
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('#manual details.sec').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('#manual details.sec').forEach(d=>d.open=false);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+window.go=(id,push=true)=>{document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(push&&location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch(e){}}window.scrollTo({top:0,behavior:'smooth'})};
+function fromHash(){const id=location.hash.slice(1),el=id&&document.getElementById(id);return el&&el.classList.contains('panel')?id:'inicio'}
+window.addEventListener('popstate',()=>go(fromHash(),false));
+if(location.hash)go(fromHash(),false);
+</script>
+</body></html>
