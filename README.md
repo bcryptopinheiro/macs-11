@@ -1,3 +1,5 @@
 # Estuda Modelos de Crescimento
 
-Site de estudo de MACS, 11.º ano. Modelos de crescimento linear, exponencial, logístico e logarítmico, com a calculadora gráfica.
+Site de estudo de MACS, 11.º ano. Modelos de crescimento linear, exponencial, logístico e logarítmico, discretos e contínuos, com a calculadora gráfica.
+
+Segue o capítulo 2 do manual (Modelos populacionais), páginas 103 a 135. Tem explicações com os exemplos do manual, passos para a Casio fx-9860GIII e para a TI-84 Plus CE, flashcards, quiz, os exercícios do manual resolvidos, perguntas de exame e um teste simulado.
