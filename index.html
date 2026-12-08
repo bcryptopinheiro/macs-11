@@ -148,6 +148,24 @@ details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:cent
 <details class="card sec"><summary><h2>5. Resolver P(t) = valor (interseção)</h2></summary><p>Exemplo, quando é que P(t) chega a 1500?</p><ol><li><b>MENU</b> → ícone <b>GRAPH</b>. Modelo em Y1. Em <b>Y2</b> escreve <b>1500</b>.</li><li><b>SHIFT</b> <b>F3</b> (V-WIN). Escolhe Xmin, Xmax, Ymin e Ymax para se verem as duas linhas.</li><li><b>F6</b> (DRAW).</li><li><b>SHIFT</b> <b>F5</b> (G-SOLVE) → <b>F5</b> (ISCT). Aparece o ponto de interseção com x e y.</li></ol><p class="muted">Também podes usar <b>X-CAL</b> em G-SOLVE para saber o x de um certo y, sem criar Y2.</p></details>
 </div>
 
+<details class="card"><summary><h2>Exemplo completo: juros simples (tabela e gráfico)</h2></summary>
+<p><b>Enunciado (manual, p. 106).</b> Depositaste 1200 € em regime de juro simples, com taxa de juro anual de 3%. 2.1 Quanto terás ao fim de 1 ano e de 3 anos? 2.2 Escreve uma expressão para o capital ao fim de n anos. 2.3 Representa graficamente.</p>
+<h3>No caderno</h3>
+<ol><li>O juro de cada ano é sempre o mesmo, 1200 × 0,03 = 36 €. Por isso o modelo é linear.</li>
+<li><b>2.1</b> C<sub>1</sub> = 1200 + 36 × 1 = 1236 € e C<sub>3</sub> = 1200 + 36 × 3 = 1308 €.</li>
+<li><b>2.2</b> C(n) = 1200 + 1200 × 0,03 × n, que é o mesmo que 1200 + 36n.</li></ol>
+<h3>Na Casio fx-9860GIII (modo TABLE)</h3>
+<p class="muted">Passos confirmados no guia oficial da Casio para esta máquina, capítulo 5. O manual escreve 6(TABL) para a tecla de função F6 com o nome TABL no ecrã.</p>
+<ol><li><b>MENU</b> → ícone <b>TABLE</b> → <b>EXE</b>.</li>
+<li>Vai à linha <b>Y1</b>, escreve <b>1200+36X</b> e carrega em <b>EXE</b>. Aqui o X são os anos, n.</li>
+<li><b>F5</b> (SET). Mete início <b>0</b>, fim <b>8</b>, passo <b>1</b>, com <b>EXE</b> a seguir a cada valor. Sai com <b>EXIT</b>.</li>
+<li><b>F6</b> (TABL). Aparece a tabela com 1236, 1272, 1308, 1344, … que são os resultados de 2.1.</li>
+<li>Para o gráfico de pontos, <b>F6</b> (G·PLT). Como n só toma valores inteiros, usa esta e não a F5 (G·CON), que liga os pontos com uma linha.</li></ol>
+<h3>O que copias para a prova (2.3)</h3>
+<table><tbody><tr><th scope="row">n (anos)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th scope="row">C (€)</th><td>1200</td><td>1236</td><td>1272</td><td>1308</td><td>1344</td><td>1380</td></tr></tbody></table>
+<ul><li>Eixo horizontal «n (anos)» e eixo vertical «C (€)», com os números marcados.</li><li>Pontos soltos, um por cada n, sem os ligar.</li><li>Uma frase final. Os pontos estão alinhados, por isso o crescimento é linear.</li></ul>
+<p class="muted">Isto não usa regressão, porque a fórmula já é conhecida. A regressão só entra quando te dão uma tabela de dados e tens de descobrir a fórmula.</p>
+</details>
 <div class="card"><h2>Cuidados com a regressão</h2><ul><li><b>Guarda o modelo em Y1.</b> Na Casio, no ecrã do resultado da regressão, carrega em <b>F6</b> (COPY) para copiar a equação para uma função do menu GRAPH. Na TI, escreve <b>Y1</b> no campo Store RegEQ da regressão. Depois usas Y1 para valores, gráficos e interseções.</li><li><b>A regressão exponencial tem duas formas.</b> A Casio mostra a × e<sup>bx</sup> ou a × b<sup>x</sup>, conforme escolheres no menu da regressão. A TI dá a × b<sup>x</sup>. Os resultados são os mesmos se não arredondares. Se arredondares, podes obter valores diferentes nas unidades.</li><li><b>A regressão logarítmica não aceita x = 0 nem x negativo.</b> Se a tabela tem anos, usa 1, 2, 3, … em vez de 2015, 2016, 2017, …</li><li><b>A regressão logística não dá r².</b> Escreve só a, b e c.</li><li><b>log não é ln.</b> A tecla <b>log</b> é a base 10 e a tecla <b>ln</b> é a base e. Se o modelo do enunciado tem log, usa a tecla log.</li><li><b>t em semanas, dias ou meses.</b> Confirma sempre a unidade do enunciado antes de introduzir os valores.</li></ul><p class="muted">Estes passos baseiam-se nos ecrãs que aparecem no manual. Se algum menu da tua calculadora for diferente, segue o que aparece no ecrã.</p></div>
 <div class="card"><h2>Treino com dados</h2><p>Introduz estes dados na tua calculadora e confirma se obténs os mesmos valores.</p>
 <details class="drill"><summary><b>Linear.</b> t: 0, 1, 2, 3, 4, 5 · P: 120, 135, 149, 166, 180, 194</summary><p>Regressão linear: a ≈ 14,91 e b ≈ 120,05, r² ≈ 0,9993. Modelo P(t) = 14,91t + 120,05. P(8) ≈ 239. P(t) = 250 quando t ≈ 8,7.</p></details>
