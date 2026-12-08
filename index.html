@@ -14,14 +14,65 @@ details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:cent
 <section class="panel active" id="inicio"><div class="card"><span class="tag">COMEÇA POR AQUI</span><h2>Vamos preparar o teste, passo a passo.</h2>
 <p>A matriz do teste vai da página 102 à 135 do manual e tem quatro modelos: <b>linear, exponencial, logístico e logarítmico</b>. O teste dura 100 minutos e podes usar a calculadora gráfica.</p>
 <p class="muted">Na véspera, usa o separador <b>Resumo</b>, que tem tudo numa só página.</p>
-<ol><li><b>Aprender:</b> o que é cada modelo, discreto e contínuo, como se reconhece e como se interpreta, com os exemplos do manual.</li><li><b>Calculadora:</b> passo a passo na Casio fx-9860GIII (a tua) e na TI-84 Plus CE. Regressões, valores, gráficos e interseções.</li><li><b>Memorizar:</b> flashcards com fórmulas e conceitos.</li><li><b>Testar:</b> escolha múltipla e verdadeiro ou falso.</li><li><b>Exercícios:</b> perguntas reais de exame com resolução, os exercícios do manual (páginas 106 a 133) e os 30 exercícios de aplicação (páginas 136 a 140) resolvidos, exercícios para praticar e um teste simulado.</li></ol>
+<ol><li><b>Aprender:</b> começa pela secção 0, que explica tudo de forma simples. Depois vem o que é cada modelo, discreto e contínuo, como se reconhece e como se interpreta, com os exemplos do manual.</li><li><b>Calculadora:</b> passo a passo na Casio fx-9860GIII (a tua) e na TI-84 Plus CE. Regressões, valores, gráficos e interseções.</li><li><b>Memorizar:</b> flashcards com fórmulas e conceitos.</li><li><b>Testar:</b> escolha múltipla e verdadeiro ou falso.</li><li><b>Exercícios:</b> perguntas reais de exame com resolução, os exercícios do manual (páginas 106 a 133) e os 30 exercícios de aplicação (páginas 136 a 140) resolvidos, exercícios para praticar e um teste simulado.</li></ol>
 <div class="progress"><span id="progress"></span></div><p id="progressText" class="muted">Ainda não começaste os flashcards.</p><button type="button" onclick="go('manual')">Começar pelo passo 1 →</button></div>
 <div class="card"><h3>O que costuma sair nos exames de MACS</h3><ul><li>Usar a calculadora para obter um modelo de regressão (linear, exponencial, logarítmico ou logístico) a partir de uma tabela.</li><li>Calcular um valor com o modelo, por exemplo a população num certo ano.</li><li>Descobrir ao fim de quanto tempo se atinge um valor, com o gráfico da calculadora.</li><li>Comparar dois modelos e ver quando um ultrapassa o outro (interseção de gráficos).</li><li>Escolher o modelo mais adequado e justificar.</li><li>No modelo logístico, indicar o valor limite (capacidade máxima).</li><li>Calcular uma percentagem de aumento ou o aumento num só dia (diferença entre dois valores seguidos).</li><li>Resolver uma equação com logaritmos ou exponenciais, e usar log e ln.</li><li>Dizer se uma afirmação é verdadeira ou falsa, depois de calcular com o modelo.</li></ul></div>
 </section>
 
 <section class="panel" id="manual"><div class="toolbar"><button type="button" class="secondary" id="openAll">Abrir todas as secções</button><button type="button" class="secondary" id="closeAll">Fechar todas</button></div>
 
-<details class="card sec" open><summary><h2>1. O que é um modelo de crescimento</h2></summary>
+<details class="card sec" open><summary><h2>0. Começa aqui, explicado de forma simples</h2></summary>
+<p class="note"><b>Se estás perdido, lê só esta secção primeiro.</b> Em MACS há muitas fórmulas, mas só existem 4 tipos de «histórias». Quando souberes qual é a história, a fórmula é sempre a mesma. O difícil não é a conta, é perceber qual é a história.</p>
+
+<h3>1. As 4 histórias</h3>
+<p>Imagina que guardas dinheiro. Há 4 maneiras de ele crescer.</p>
+<table><thead><tr><th scope="col">História</th><th scope="col">Como cresce</th><th scope="col">Exemplo do dia a dia</th><th scope="col">Nome</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>Soma sempre o <b>mesmo número</b>.</td><td>Pões 5 € no mealheiro todas as semanas.</td><td><b>Linear</b></td></tr>
+<tr><th scope="row">B</th><td>Cresce uma <b>percentagem do que já tens</b>. Cada vez cresce mais depressa, como uma bola de neve.</td><td>Os seguidores duplicam todos os meses. Ou uma bactéria que aumenta 5% por hora.</td><td><b>Exponencial</b></td></tr>
+<tr><th scope="row">C</th><td>Cresce, mas há um <b>teto</b>. Quando chega perto, abranda e pára.</td><td>Uma sala com 100 cadeiras. Nunca passa de 100 pessoas sentadas.</td><td><b>Logístico</b></td></tr>
+<tr><th scope="row">D</th><td>Cresce cada vez <b>mais devagar</b>, mas sem teto.</td><td>Cada novo treino melhora menos do que o anterior.</td><td><b>Logarítmico</b></td></tr></tbody></table>
+<p><b>A pergunta mágica.</b> Antes de escreveres qualquer fórmula, pergunta-te o que é que acontece todos os anos. Soma sempre o mesmo, é A. Cresce uma percentagem do valor atual, é B. Há um limite, é C. Abranda sem limite, é D.</p>
+
+<h3>2. Porque é que a pergunta não parece a fórmula</h3>
+<p>A pergunta fala como as pessoas falam. A fórmula só percebe números. Tens de fazer uma <b>tradução</b>. Esta tabela é o teu dicionário.</p>
+<table><thead><tr><th scope="col">A pergunta diz</th><th scope="col">Quer dizer</th><th scope="col">Na fórmula entra</th></tr></thead><tbody>
+<tr><th scope="row">«aumenta 150 por ano»</th><td>Soma 150 todos os anos.</td><td>Linear, r = 150</td></tr>
+<tr><th scope="row">«juro simples de 3%» sobre 1200 €</th><td>O juro é sempre 3% dos 1200 iniciais. São 1200 × 0,03 = 36 € por ano.</td><td>Linear, r = 36 (os 3% desapareceram)</td></tr>
+<tr><th scope="row">«aumenta 4% ao ano»</th><td>Cada ano é 104% do ano anterior.</td><td>Exponencial, multiplica por 1,04</td></tr>
+<tr><th scope="row">«diminui 15% ao ano»</th><td>Cada ano é 85% do ano anterior.</td><td>Exponencial, multiplica por 0,85</td></tr>
+<tr><th scope="row">«duplica»</th><td>Fica 2 vezes maior.</td><td>Exponencial, multiplica por 2</td></tr>
+<tr><th scope="row">«capacidade máxima», «tende a estabilizar»</th><td>Há um teto.</td><td>Logístico, o teto é o c</td></tr></tbody></table>
+<p><b>O erro mais comum.</b> Ver «3%» e escrever 3 ou 0,03 como se fosse a razão r. Só serve assim no exponencial (1,03). No linear, a percentagem é sempre <b>de uma coisa</b> (do capital inicial) e tens de a transformar em euros primeiro.</p>
+
+<h3>3. Porque é que as letras mudam</h3>
+<p>Cada livro, cada exame e cada professor escolhe letras diferentes, mas a ideia é igual. Olha para o modelo linear escrito de 4 maneiras.</p>
+<table><thead><tr><th scope="col">Como aparece</th><th scope="col">Valor inicial</th><th scope="col">Quanto soma por vez</th><th scope="col">O tempo</th></tr></thead><tbody>
+<tr><th scope="row">P(t) = a t + b</th><td>b</td><td>a</td><td>t</td></tr>
+<tr><th scope="row">P<sub>n</sub> = P<sub>0</sub> + r × n</th><td>P<sub>0</sub></td><td>r</td><td>n</td></tr>
+<tr><th scope="row">y = a x + b</th><td>b</td><td>a</td><td>x</td></tr>
+<tr><th scope="row">C(n) = 1200 + 36 n</th><td>1200</td><td>36</td><td>n</td></tr></tbody></table>
+<p>É sempre <b>valor inicial + quanto soma × tempo</b>. Ao ler uma fórmula nova, procura estas três coisas e ignora as letras.</p>
+
+<h3>4. A receita para qualquer pergunta</h3>
+<ol>
+<li><b>Lê e sublinha os números.</b> Cada número tem um papel, por exemplo valor inicial, taxa, tempo.</li>
+<li><b>Escolhe a história</b> com a pergunta mágica (A, B, C ou D).</li>
+<li><b>Traduz</b> o que o texto diz para o que a fórmula quer (a tabela da secção 2).</li>
+<li><b>Vê o que te pedem</b>. Se te dão o tempo e pedem o valor, só substituis. Se te dão o valor e pedem o tempo, usas a calculadora e o ponto de interseção. Se te dão uma tabela de dados, fazes a regressão.</li>
+<li><b>Responde com uma frase</b>, com a unidade, por exemplo «Terá 1308 € ao fim de 3 anos».</li></ol>
+
+<h3>5. Exemplo completo, passo a passo</h3>
+<p><b>Pergunta.</b> Depositaste 1200 € em juro simples, a 3% ao ano. Quanto terás ao fim de 3 anos?</p>
+<ol>
+<li><b>Números.</b> 1200 € (valor inicial), 3% (taxa), 3 anos (tempo).</li>
+<li><b>História.</b> «Juro simples» quer dizer que o juro é sempre o mesmo. Soma sempre o mesmo número, por isso é <b>A, linear</b>.</li>
+<li><b>Traduzir.</b> O juro de um ano é 3% de 1200, isto é, 1200 × 0,03 = 36 €. Então soma 36 € todos os anos.</li>
+<li><b>Fórmula.</b> Valor inicial + quanto soma × tempo, ou seja, 1200 + 36 × 3 = 1308.</li>
+<li><b>Resposta.</b> Terás 1308 € ao fim de 3 anos.</li></ol>
+<p class="muted">Quando isto fizer sentido, o resto do site, as fórmulas, os exercícios e a calculadora, passa a ser a mesma receita com números diferentes.</p>
+</details>
+
+<details class="card sec"><summary><h2>1. O que é um modelo de crescimento</h2></summary>
 <p class="note"><b>O essencial.</b> Um modelo é uma fórmula que descreve como uma quantidade (uma população, vendas, utilizadores) muda com o tempo. Serve para estimar valores e fazer previsões.</p>
 <p><b>Notação.</b> Usa-se normalmente <b>t</b> para o tempo (anos, meses, dias) e <b>P(t)</b> para a quantidade no instante t. Por exemplo, P(3) é a população ao fim de 3 anos.</p>
 <p><b>Atenção ao t = 0.</b> t = 0 é o início da contagem. Se o enunciado diz «t anos após 2010», então 2010 é t = 0, 2011 é t = 1 e 2018 é t = 8.</p>
